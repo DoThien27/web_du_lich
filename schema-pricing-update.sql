@@ -1,0 +1,4 @@
+USE QuanLyTourDuLich;
+
+ALTER TABLE Tour
+ADD COLUMN gia_giam DECIMAL(15,2) DEFAULT 0 AFTER gia_tour;

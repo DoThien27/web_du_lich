@@ -1,0 +1,241 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - TourBooking</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Admin CSS -->
+    <link href="/BTL_QuanLyTourDuLich/assets/css/admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+<!-- Sidebar Overlay (mobile) -->
+<div id="sidebarOverlay" class="d-none" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:999;" onclick="toggleSidebar()"></div>
+
+<!-- ============ SIDEBAR ============ -->
+<nav id="adminSidebar" class="admin-sidebar">
+    
+
+
+
+
+<!-- Brand -->
+<a class="sidebar-brand" href="/BTL_QuanLyTourDuLich/admin/dashboard">
+    <div class="sidebar-brand-icon">
+        <i class="fa-solid fa-plane-departure"></i>
+    </div>
+    <div class="sidebar-brand-text">
+        <span class="sidebar-brand-name">TourBooking</span>
+        <span class="sidebar-brand-sub">Admin Panel</span>
+    </div>
+</a>
+
+<!-- Navigation -->
+<ul class="sidebar-nav">
+
+    <!-- Main -->
+    
+
+    <span class="sidebar-section-label">Quản lý nghiệp vụ</span>
+
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/tours">
+            <i class="fa-solid fa-map-location-dot nav-icon"></i>
+            Quản lý Tour
+        </a>
+    </li>
+
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/bookings">
+            <i class="fa-solid fa-clipboard-list nav-icon"></i>
+            Đơn Đặt Tour
+        </a>
+    </li>
+
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/refunds">
+            <i class="fa-solid fa-rotate-left nav-icon"></i>
+            Hoàn Hủy Tour
+        </a>
+    </li>
+
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/payments">
+            <i class="fa-solid fa-money-bill-wave nav-icon"></i>
+            Lịch sử Thanh toán
+        </a>
+    </li>
+
+    <span class="sidebar-section-label">Khách hàng & Marketing</span>
+
+    <!-- Phân hệ Nhân Sự & Lương -->
+    
+    <span class="sidebar-section-label mt-4">Phân hệ Nhân sự (HR)</span>
+    
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link active" href="/BTL_QuanLyTourDuLich/admin/attendance">
+            <i class="fa-solid fa-calendar-check nav-icon"></i>
+            Chấm công
+        </a>
+    </li>
+    
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/leave-requests">
+            <i class="fa-solid fa-file-signature nav-icon"></i>
+            Nghỉ phép
+        </a>
+    </li>
+    
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/bonus">
+            <i class="fa-solid fa-gift nav-icon"></i>
+            Thưởng chốt tour
+        </a>
+    </li>
+    
+
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/payroll">
+            <i class="fa-solid fa-money-check-dollar nav-icon"></i>
+            Bảng Lương
+        </a>
+    </li>
+
+    
+
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/khuyen-mai">
+            <i class="fa-solid fa-tag nav-icon"></i>
+            Khuyến Mãi
+        </a>
+    </li>
+
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/reviews">
+            <i class="fa-solid fa-star nav-icon"></i>
+            Đánh giá & Review
+        </a>
+    </li>
+
+    <li class="sidebar-nav-item">
+        <a class="sidebar-nav-link " href="/BTL_QuanLyTourDuLich/admin/contacts">
+            <i class="fa-solid fa-headset nav-icon"></i>
+            Hỗ trợ Liên hệ
+        </a>
+    </li>
+
+    <span class="sidebar-section-label">Hệ thống & Báo cáo</span>
+
+    
+
+    
+
+</ul>
+
+<!-- Sidebar Footer (User) -->
+<div class="sidebar-footer">
+    <div class="dropdown">
+        <a href="#" class="sidebar-user dropdown-toggle" data-bs-toggle="dropdown">
+            <div class="sidebar-avatar">
+                
+                    N
+                
+            </div>
+            <div class="sidebar-user-info">
+                <span class="sidebar-user-name">Nhân Viên Kế Toán 1</span>
+                <span class="sidebar-user-role">NHAN_VIEN
+                    
+                        (KE_TOAN)
+                    
+                </span>
+            </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-dark shadow border-0" style="border-radius:10px; font-size:0.855rem; margin-bottom:6px;">
+            <li><a class="dropdown-item" href="/BTL_QuanLyTourDuLich/home"><i class="fa-solid fa-house me-2"></i>Trang khách</a></li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li><a class="dropdown-item text-danger" href="/BTL_QuanLyTourDuLich/logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</a></li>
+        </ul>
+    </div>
+</div>
+
+</nav>
+
+<!-- ============ MAIN WRAPPER ============ -->
+<div class="admin-main-wrapper">
+
+    <!-- TOP BAR -->
+    <header class="admin-topbar">
+        <div class="topbar-left">
+            <!-- Sidebar toggle removed -->
+        </div>
+
+        <div class="topbar-right">
+            <!-- View site -->
+            <a href="/BTL_QuanLyTourDuLich/home" class="btn-admin-outline" style="padding:0.35rem 0.85rem; font-size:0.8rem;" title="Xem trang khách">
+                <i class="fa-solid fa-eye"></i>
+                <span class="d-none d-md-inline">Trang khách</span>
+            </a>
+
+            <!-- User dropdown -->
+            <div class="dropdown">
+                <a href="#" class="topbar-user-btn dropdown-toggle" data-bs-toggle="dropdown" id="topbarUserDropdown" style="text-decoration:none;">
+                    <div class="topbar-avatar">
+                        
+                            N
+                        
+                    </div>
+                    <span class="topbar-username">Nhân Viên Kế Toán 1</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" style="border-radius:10px; min-width:180px; font-size:0.855rem; margin-top:8px;">
+                    <li>
+                        <span class="dropdown-item-text text-muted" style="font-size:0.75rem; display:block; line-height:1.2;">
+                            <span class="fw-bold">NHAN_VIEN</span>
+                            
+                                <br><small>PB: KE_TOAN</small>
+                            
+                        </span>
+                    </li>
+                    <li><hr class="dropdown-divider my-1"></li>
+                    <li><a class="dropdown-item" href="/BTL_QuanLyTourDuLich/home"><i class="fa-solid fa-house me-2 text-primary"></i>Về trang khách</a></li>
+                    <li><hr class="dropdown-divider my-1"></li>
+                    <li><a class="dropdown-item text-danger" href="/BTL_QuanLyTourDuLich/logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE CONTENT starts here - each page will inject its own content -->
+    <div class="admin-content">
+
+
+<div class="admin-page-header">
+    <h2 class="admin-page-title">Quản Lý Chấm Công</h2>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <ul class="nav nav-tabs mb-4">
+            <li class="nav-item">
+                <a class="nav-link active" href="/BTL_QuanLyTourDuLich/admin/attendance">Chấm công cá nhân</a>
+            </li>
+            
+        </ul>
+        
+        <!-- Hiển thị thông báo -->
+        
+        
+
+        
+   

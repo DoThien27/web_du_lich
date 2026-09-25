@@ -1,0 +1,496 @@
+/* ==============================================
+   PREMIUM TOURBOOKING DESIGN SYSTEM
+   ============================================== */
+
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary-color: #f43f5e;
+    --dark-color: #0f172a;
+    --light-color: #f8fafc;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    
+    --glass-bg: rgba(255, 255, 255, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
+    --shadow-hover: 0 20px 40px -10px rgba(79, 70, 229, 0.15);
+    
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 30px;
+    
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    color: var(--text-primary);
+    background-color: #f1f5f9;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--dark-color);
+}
+
+/* ==============================================
+   NAVBAR (GLASSMORPHISM)
+   ============================================== */
+.navbar-custom {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: var(--transition);
+    padding: 15px 0;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+.navbar-custom.scrolled {
+    padding: 10px 0;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary-color) !important;
+    letter-spacing: -0.5px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--text-primary) !important;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 24px;
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+    color: #fff;
+}
+
+/* Transparent Navbar for Homepage Hero */
+.navbar-custom.navbar-transparent {
+    background: transparent !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    box-shadow: none;
+    padding: 20px 0;
+}
+.navbar-custom.navbar-transparent .nav-link,
+.navbar-custom.navbar-transparent .navbar-brand {
+    color: #fff !important;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.navbar-custom.navbar-transparent .nav-link::after {
+    background-color: #fff;
+}
+
+.navbar-custom.navbar-transparent .btn-primary-custom {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #fff;
+}
+.navbar-custom.navbar-transparent .btn-primary-custom:hover {
+    background: #fff;
+    color: var(--primary-color);
+}
+
+/* Scrolled state for transparent navbar (reverts to normal) */
+.navbar-custom.navbar-transparent.scrolled {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    padding: 10px 0;
+}
+
+.navbar-custom.navbar-transparent.scrolled .nav-link {
+    color: var(--text-primary) !important;
+    text-shadow: none;
+}
+.navbar-custom.navbar-transparent.scrolled .nav-link:hover {
+    color: var(--primary-color) !important;
+}
+.navbar-custom.navbar-transparent.scrolled .navbar-brand {
+    color: var(--primary-color) !important;
+    text-shadow: none;
+}
+.navbar-custom.navbar-transparent.scrolled .nav-link::after {
+    background-color: var(--primary-color);
+}
+.navbar-custom.navbar-transparent.scrolled .btn-primary-custom {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    border: none;
+    color: #fff;
+}
+
+/* ==============================================
+   HERO SECTION - SLIDESHOW
+   ============================================== */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Each slide layer */
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: heroSlide 28s linear infinite;
+    opacity: 0;
+    transform: scale(1.08);
+}
+
+.hero-slide:nth-child(1) { animation-delay: 0s; }
+.hero-slide:nth-child(2) { animation-delay: 7s; }
+.hero-slide:nth-child(3) { animation-delay: 14s; }
+.hero-slide:nth-child(4) { animation-delay: 21s; }
+
+@keyframes heroSlide {
+    0%   { opacity: 0; transform: scale(1.08); }
+    5%   { opacity: 1; transform: scale(1.04); }
+    22%  { opacity: 1; transform: scale(1); }
+    27%  { opacity: 0; transform: scale(0.98); }
+    100% { opacity: 0; transform: scale(0.98); }
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    height: 100%;
+    width: 100%;
+}
+
+/* Floating destination badges */
+.hero-badges {
+    position: absolute;
+    right: 5%;
+    bottom: 15%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hero-badge-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 8px 18px 8px 10px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    animation: badgeFloat 3s ease-in-out infinite;
+    cursor: default;
+    transition: background 0.3s;
+}
+
+.hero-badge-item:hover {
+    background: rgba(255,255,255,0.22);
+}
+
+.hero-badge-item:nth-child(2) { animation-delay: 0.5s; }
+.hero-badge-item:nth-child(3) { animation-delay: 1s; }
+.hero-badge-item:nth-child(4) { animation-delay: 1.5s; }
+
+.hero-badge-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.4);
+}
+
+@keyframes badgeFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-5px); }
+}
+
+/* Slide indicators */
+.hero-indicators {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+}
+
+.hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    transition: all 0.3s;
+}
+
+.hero-dot.active {
+    width: 28px;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+    color: white;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    opacity: 0.88;
+    max-width: 520px;
+}
+
+/* ==============================================
+   TOUR CARDS
+   ============================================== */
+.tour-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0,0,0,0.05);
+    overflow: hidden;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+    transition: var(--transition);
+    height: 100%;
+}
+
+.tour-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.2);
+}
+
+.tour-img-wrapper {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+}
+
+.tour-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.tour-card:hover .tour-img {
+    transform: scale(1.1);
+}
+
+.tour-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    color: var(--dark-color);
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tour-body {
+    padding: 1.5rem;
+}
+
+.tour-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.tour-price {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+/* ==============================================
+   ADMIN DASHBOARD OVERHAUL
+   ============================================== */
+.admin-sidebar {
+    background: linear-gradient(180deg, #1e1e2f 0%, #151521 100%) !important;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+}
+
+.admin-sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.7) !important;
+    border-radius: 8px;
+    margin: 4px 15px;
+    padding: 10px 15px;
+}
+
+.admin-sidebar .nav-link:hover, 
+.admin-sidebar .nav-link.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff !important;
+    transform: translateX(5px);
+}
+
+.stat-card {
+    border-radius: var(--radius-md);
+    border: none;
+    background: #fff;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+
+.stat-icon-bg {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    font-size: 6rem;
+    opacity: 0.05;
+    transform: rotate(-15deg);
+}
+
+/* ==============================================
+   ANIMATIONS
+   ============================================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==============================================
+   HOME & CONTACT NEW PREMIUM STYLES
+   ============================================== */
+
+.transition-all {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Search Form */
+.search-input-wrapper:focus-within {
+    box-shadow: 0 0 0 0.25rem rgba(79, 70, 229, 0.25) !important;
+    border-color: var(--primary-color) !important;
+}
+.btn-search-hover {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+    transition: all 0.3s ease;
+}
+.btn-search-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(79, 70, 229, 0.4) !important;
+}
+
+/* Feature Box */
+.feature-box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.1) !important;
+}
+.feature-box:hover .icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+    transition: transform 0.3s ease;
+}
+.icon-wrapper {
+    transition: transform 0.3s ease;
+}
+
+/* Destination Cards (Bento) */
+.destination-card .dest-img {
+    transition: transform 0.7s ease;
+}
+.destination-card:hover .dest-img {
+    transform: scale(1.08);
+}
+.destination-card .dest-overlay {
+    transition: padding-bottom 0.3s ease, background 0.3s ease;
+}
+.destination-card:hover .dest-overlay {
+    padding-bottom: 2rem !important;
+    background: linear-gradient(to top, rgba(0,0,0,0.95), transparent) !important;
+}
+
+/* Tour Card Enhancement */
+.tour-card {
+    border-radius: var(--radius-lg);
+    border: none;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.08);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    overflow: hidden;
+}
+.tour-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.15);
+}
+.tour-img-wrapper {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.tour-card .btn-outline-custom {
+    border-radius: 50px;
+    padding: 6px 20px;
+    font-weight: 600;
+}

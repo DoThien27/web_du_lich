@@ -1,0 +1,8 @@
+/build/
+/bin/
+/.metadata/
+*.class
+.classpath
+.project
+.settings/
+scratch/
